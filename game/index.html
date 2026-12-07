@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siantar Street Cup — 5-a-side soccer</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #12351a; }
+  body {
+    font-family: system-ui, -apple-system, sans-serif;
+    color: #f5f0e6; min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  h1 { font-size: 20px; margin: 12px 0 4px; letter-spacing: 0.04em; }
+  h1 span { color: #ffd23f; }
+  #hint { font-size: 13px; opacity: 0.8; margin: 0 0 10px; }
+  canvas {
+    display: block;
+    /* Fit the whole page in a 720px viewport: width is the smaller of the
+       viewport width and the height the canvas may take at 16:9. */
+    width: min(1280px, 96vw, calc((100vh - 118px) * 16 / 9)); height: auto;
+    border-radius: 10px; box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+    background: #2c6e35;
+  }
+  #keys { font-size: 13px; opacity: 0.85; margin: 10px 0 16px; text-align: center; }
+  #keys b { color: #ffd23f; }
+</style>
+</head>
+<body>
+  <h1>SIANTAR <span>STREET CUP</span></h1>
+  <p id="hint">Siantar Strikers vs Kampung United — two minutes, winner takes the kampung.</p>
+  <canvas id="game" width="1280" height="720"></canvas>
+  <p id="keys"><b>WASD / arrows</b> move &nbsp;·&nbsp; <b>Shift</b> sprint (stamina) &nbsp;·&nbsp; <b>X</b> pass &nbsp;·&nbsp; <b>Space</b> shoot &nbsp;·&nbsp; <b>click</b> shoot at the spot &nbsp;·&nbsp; <b>M</b> mute &nbsp;·&nbsp; <b>R</b> restart after full time</p>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
